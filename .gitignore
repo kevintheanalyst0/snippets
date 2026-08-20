@@ -1,0 +1,14 @@
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+*.swp
+
+# Local env / secrets (none today — this stays ahead of one ever being added)
+.env
+.env.*
+
+# Local Netlify folder (netlify dev / netlify-cli local state)
+.netlify

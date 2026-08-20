@@ -7,7 +7,15 @@
 <title>Snippets</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Pinned to an exact release + SRI (EATP: Security Hardening, SEC-10/SEC-16) —
+     verified 2026-08-19 that this file is byte-identical to the official npm
+     tarball for @supabase/supabase-js@2.112.3. Bumping the version requires
+     regenerating this hash: see docs/security/CHECKLIST.md. -->
+<script
+  src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.3/dist/umd/supabase.js"
+  integrity="sha384-qafw21c/iciq0VXsi9FzkfoQv5I/V0iqE4lSNcKXPnW9/UTJLnv5CcN4FHxVLnKg"
+  crossorigin="anonymous"
+></script>
 <style>
   :root{
     color-scheme: dark;

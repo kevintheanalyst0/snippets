@@ -1,0 +1,26 @@
+# Security Hardening — Snippets (docs/security/CHARTER.md)
+#
+# script-src includes a hash-based allowance for this file's single inline
+# <script> block (the whole app — see README "un solo archivo HTML/CSS/JS").
+# This is DELIBERATE and MORE restrictive than 'unsafe-inline': only this
+# exact script content is allowed to run, so unrelated injected script still
+# can't execute. BUT it's fragile — any future edit to the inline <script>
+# block in snippets.html (even one byte of whitespace) changes its hash and
+# the CSP will silently block the whole app's JS. If you edit that script,
+# regenerate the hash (see docs/security/CHECKLIST.md for the exact command)
+# and update the sha256- value below before deploying.
+#
+# connect-src includes this project's exact Supabase URL — required for
+# login and every snippet read/write to work at all under this CSP.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), camera=(), microphone=()
+  X-Frame-Options: DENY
+
+/
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-NnqAPFHm7z5MZ5XG6gSohtVLHFcHWZ2Kq1Vpmt4XqWw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://fonts.googleapis.com https://ubnbhzmvhdevvvqofgku.supabase.co; frame-ancestors 'none'; object-src 'none'; base-uri 'self'
+
+/snippets.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-NnqAPFHm7z5MZ5XG6gSohtVLHFcHWZ2Kq1Vpmt4XqWw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://fonts.googleapis.com https://ubnbhzmvhdevvvqofgku.supabase.co; frame-ancestors 'none'; object-src 'none'; base-uri 'self'
