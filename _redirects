@@ -1,0 +1,8 @@
+# The app lives in snippets.html (see README — single-file app, no index.html
+# in the repo). The previous manual drag-and-drop deploy had a separate
+# index.html that made "/" work; that file was never in this git repo, so the
+# 2026-08-19 hardening deploy (sourced from this repo) dropped it and broke
+# "/". This rewrite restores it without duplicating the file: status 200 means
+# "serve this content here", not a redirect — the URL bar still shows "/",
+# so any existing PWA install pinned to "/" keeps working.
+/    /snippets.html   200
