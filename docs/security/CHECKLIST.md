@@ -68,6 +68,20 @@
 - [x] Session notes written below.
 - [x] Commit to git — one commit, clear message.
 
+### Post-deploy incident (2026-08-19)
+- [x] Deployed to production via `netlify deploy --dir . --prod` (Kevin provided a
+      Netlify personal access token). Kevin immediately caught `/` 404ing live.
+- [x] **Root cause**: every prior deploy was manual drag-and-drop and included a
+      separate `index.html` (confirmed via Netlify's deploy-history API — every past
+      deploy's log says "New pages include: - index.html") that was **never committed
+      to this git repo**. Deploying from the git clone replaced the live site
+      wholesale and dropped that file, breaking `/`. Checked the full deploy history:
+      nothing else (no manifest/icon) was ever part of those manual deploys beyond
+      that one file.
+- [x] Fixed with `_redirects` (`/  /snippets.html  200`, a rewrite, not a redirect —
+      URL bar stays on `/`) instead of duplicating the file, and redeployed.
+      Live-verified: `/` now returns 200, serves the real app, correct CSP headers.
+
 ## Time log
 | Session date | Phase | Elapsed | Notes |
 |--------------|-------|---------|-------|
