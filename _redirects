@@ -6,3 +6,6 @@
 # "serve this content here", not a redirect — the URL bar still shows "/",
 # so any existing PWA install pinned to "/" keeps working.
 /    /snippets.html   200
+# Internal notes are never served (the whole folder gets published).
+/README.md  /404  404!
+/docs/*  /404  404!
